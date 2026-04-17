@@ -1,0 +1,217 @@
+/* Configurações Gerais */
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --success: #16a34a;
+    --bg: #f8fafc;
+    --text: #1e293b;
+    --border: #e2e8f0;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden; /* Evita scroll lateral quando o aside está escondido */
+}
+
+/* Lógica de Abas e Modal (Invisíveis) */
+input[type="radio"], 
+#modal-toggle { 
+    display: none; 
+}
+
+section { display: none; }
+
+#tab-dash:checked ~ main #content-dash,
+#tab-pdv:checked ~ main #content-pdv,
+#tab-rel:checked ~ main #content-rel {
+    display: block;
+}
+
+/* Header / Sidebar */
+header {
+    width: 240px;
+    background-color: #0f172a;
+    color: var(--white);
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+header h1 {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #38bdf8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+header nav li label {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+header nav li label:hover {
+    background: #1e293b;
+}
+
+/* Estilo do Menu Ativo */
+#tab-dash:checked ~ header label[for="tab-dash"],
+#tab-pdv:checked ~ header label[for="tab-pdv"],
+#tab-rel:checked ~ header label[for="tab-rel"] {
+    background: var(--primary);
+}
+
+/* Área Principal */
+main {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    transition: 0.3s;
+}
+
+section {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--bg);
+    padding-bottom: 10px;
+}
+
+/* Tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+table, th, td {
+    border: 1px solid var(--border) !important;
+}
+
+th {
+    background-color: #f1f5f9;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 10px;
+}
+
+tr:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+/* Formulários e Botões */
+form {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* Botão que abre o modal (Label estilizada) */
+.btn-open {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+input, select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    outline: none;
+}
+
+button, .btn-confirm {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+}
+
+button[type="submit"] { background-color: var(--success); }
+
+/* Lógica do Painel Lateral (Aside) */
+aside {
+    position: fixed;
+    right: -350px; /* Escondido à direita */
+    top: 0;
+    width: 300px;
+    height: 100vh;
+    background: var(--white);
+    border-left: 1px solid var(--border);
+    padding: 20px;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    transition: right 0.3s ease-in-out;
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+/* Quando o checkbox modal-toggle estiver marcado */
+#modal-toggle:checked ~ aside {
+    right: 0; /* Desliza para dentro da tela */
+}
+
+/* Escurecer o fundo quando o aside abrir */
+#modal-toggle:checked ~ main {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+aside form {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+aside .btn-close {
+    background: #94a3b8;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: 600;
+}

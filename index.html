@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque Master Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="controleVendas.js" defer></script>
+</head>
+<body>
+    <!-- Controle das Abas -->
+    <input type="radio" name="tabs" id="tab-dash" checked>
+    <input type="radio" name="tabs" id="tab-pdv">
+    <input type="radio" name="tabs" id="tab-rel">
+
+    <!-- Controle do Painel Lateral (Modal) -->
+    <input type="checkbox" id="modal-toggle">
+
+    <header>
+        <h1>Estoque</h1>
+        <nav>
+            <ul>
+                <li><label for="tab-dash">Dashboard</label></li>
+                <li><label for="tab-pdv">Frente de Caixa (PDV)</label></li>
+                <li><label for="tab-rel">Relatórios</label></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="content-dash">
+            <h2>Painel de Controle de Estoque</h2>
+            <!-- Botão que abre o painel -->
+            <label for="modal-toggle" class="btn-open">+ Entrada de Mercadoria</label>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fornecedor</th>
+                        <th>Cód. Barras</th>
+                        <th>Produto</th>
+                        <th>Estoque</th>
+                        <th>Média Mensal</th>
+                        <th>Sugestão de Compra</th>
+                        <th>Venc. 1</th>
+                        <th>Venc. 2</th>
+                        <th>Venc. 3</th>
+                    </tr>
+                </thead>
+                <tbody id="inventory-list"></tbody>
+            </table>
+        </section>
+
+        <section id="content-pdv">
+            <h2>Caixa</h2>
+            <form>
+                <label>Produto</label>
+                <select name="pdvProduct"></select>
+                <select id="pdv-product-select"></select>
+                <label>Qtd</label>
+                <input type="number" value=" " min="1">
+                <button type="button">Adicionar</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Produto</th><th>Qtd</th><th>Ação</th></tr>
+                </thead>
+                <tbody id="pdv-cart-list"></tbody>
+            </table>
+              <!--<button type="button">Finalizar Venda</button>-->
+            <button type="button" id="btn-finalizar" class="btn-success">Finalizar Venda</button>
+
+        </section>
+
+        <section id="content-rel">
+            <h2>Relatórios</h2>
+            <div><!-- Conteúdo --></div>
+        </section>
+    </main>
+
+    <!-- PAINEL LATERAL -->
+    <aside>
+        <h3>Entrada de Mercadoria</h3>
+        <form>
+            <label>Fornecedor</label><input type="text">
+            <label>Produto</label><input type="text">
+            <label>Cód. Barras</label><input type="text">
+            <label>Quantidade</label><input type="number">
+            <label>Data de Vencimento</label><input type="date">
+            
+            <button type="submit">Confirmar Entrada</button>
+            <!-- Botão que fecha o painel -->
+            <label for="modal-toggle" class="btn-close">Cancelar</label>
+        </form>
+    </aside>   
+</body>
+</html>
